@@ -1,0 +1,201 @@
+## List Files in a Directory
+
+      import os
+      
+      path = "/tmp"
+      
+      for file in os.listdir(path):
+          print(file)
+
+
+## Find All .log Files
+
+      import os
+      
+      path = "/var/log"
+      
+      for file in os.listdir(path):
+          if file.endswith(".log"):
+              print(file)
+
+**System Monitoring Automation**
+
+pip install psutil
+
+## Check CPU Utilization
+
+      import psutil
+      
+      cpu = psutil.cpu_percent(interval=1)
+      
+      print("CPU Usage:", cpu, "%")
+      
+      if cpu > 80:
+          print("WARNING: High CPU usage")
+      else:
+          print("CPU usage is normal")
+
+## Check Memory Usage
+
+      import psutil
+      
+      memory = psutil.virtual_memory()
+      
+      print("Total Memory:", memory.total // (1024**3), "GB")
+      print("Used Memory:", memory.percent, "%")
+      print("Available Memory:", memory.available // (1024**2), "MB")
+      
+      if memory.percent > 80:
+          print("WARNING: Memory usage is high")
+
+
+## Check Disk Usage
+
+      import psutil
+      
+      disk = psutil.disk_usage("/")
+      
+      print("Total Disk:", disk.total // (1024**3), "GB")
+      print("Used Disk:", disk.percent, "%")
+      print("Free Disk:", disk.free // (1024**3), "GB")
+      
+      if disk.percent > 80:
+          print("WARNING: Disk usage is high")
+      else:
+          print("Disk usage is normal")
+
+
+## Monitor Multiple System Metrics
+
+      import psutil
+      
+      print("CPU:", psutil.cpu_percent(interval=1), "%")
+      print("Memory:", psutil.virtual_memory().percent, "%")
+      print("Disk:", psutil.disk_usage("/").percent, "%")
+
+##  List Running Processes
+
+      import psutil
+      
+      for process in psutil.process_iter(["pid", "name"]):
+          print(process.info)
+
+##  Check Linux Service Status
+
+      import subprocess
+      
+      service = "ssh"
+      
+      result = subprocess.run(
+          ["systemctl", "is-active", service],
+          capture_output=True,
+          text=True
+      )
+      
+      print("Service Status:", result.stdout.strip())
+
+
+## Restart a Service
+
+      import subprocess
+      
+      service = "nginx"
+      
+      result = subprocess.run(
+          ["sudo", "systemctl", "restart", service]
+      )
+      
+      if result.returncode == 0:
+          print("Service restarted successfully")
+      else:
+          print("Service restart failed")
+
+## Copy Files Using Python
+
+      import shutil
+      
+      source = "application.log"
+      destination = "application_backup.log"
+      
+      shutil.copy(source, destination)
+      
+      print("File backup completed")
+
+##  Backup a Directory
+
+      import shutil
+      
+      source = "app_config"
+      destination = "app_config_backup"
+      
+      shutil.copytree(source, destination, dirs_exist_ok=True)
+      
+      print("Directory backup completed")
+
+## Create a Compressed Backup
+
+      import shutil
+      from datetime import datetime
+      
+      timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+      
+      shutil.make_archive(
+          f"backup_{timestamp}",
+          "zip",
+          "app_config"
+      )
+      
+      print("Backup created successfully")
+
+## Find Files Older Than a Specified Age
+
+      import os
+      import time
+      
+      directory = "/tmp"
+      days = 7
+      
+      current_time = time.time()
+      
+      for file in os.listdir(directory):
+          path = os.path.join(directory, file)
+      
+          if os.path.isfile(path):
+              age = (current_time - os.path.getmtime(path) ) / 86400
+      
+              if age > days:
+                  print("Old file:", path) 
+
+## Read Server Inventory from CSV
+
+      servers.csv
+      
+      name,ip,environment
+      web1,192.168.1.10,dev
+      web2,192.168.1.11,prod
+      db1,192.168.1.20,prod
+
+
+      import csv
+      
+      with open("servers.csv", "r") as file:
+          reader = csv.DictReader(file)
+      
+          for server in reader:
+              print(server["name"])
+              print(server["ip"])
+              print(server["environment"])
+              print("----------------")
+
+
+## Create a Script That Prints the Current Time
+
+    from datetime import datetime
+    
+    current_time = datetime.now()
+    
+    print("Current Time:", current_time)
+
+crontab -e
+*/5 * * * * /usr/bin/python3 /home/ubuntu/monitor.py
+crontab -l
