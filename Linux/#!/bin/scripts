@@ -104,6 +104,18 @@ fi
 
 -------------------------------
 
+#!/bin/bash 
+
+read age
+
+if (( $age > 18 ))
+then
+        echo "adult"
+else 
+        echo "small"
+fi
+
+---------------------------------
 #!/bin/bash
 
 a=5
