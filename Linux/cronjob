@@ -10,6 +10,9 @@ vi helloworld.sh
           echo $(date) >> /home/ec2-user/output.log
 
 chmod +x helloworld.sh 
+
 crontab -e
+                    * * * * * /home/ec2-user/helloworld.sh
+                    
 crontab -l
 
