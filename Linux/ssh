@@ -1,0 +1,15 @@
+   1  sudo visudo
+    2  sudo useradd karan
+    3  sudo usermod -aG wheel karan
+    4  sudo useradd abc
+    5  sudo yum install docker -y
+    6  sudo systemctl start docker
+    7  sudo systemctl status docker
+    8  docker pull nginx
+    9  sudo chmod 777 /var/run/docker.sock
+   10  docker pull nginx
+   11  ssh-keygen
+   12  cd .ssh
+   13  ls
+   14  cat id_rsa.pub 
+   15  ssh -i id_rsa ec2-user@44.195.61.42
